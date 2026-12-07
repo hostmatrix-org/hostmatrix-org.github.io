@@ -38,8 +38,6 @@
       toggle.textContent = lang === "zh" ? "EN" : "中文";
       toggle.setAttribute("aria-label", lang === "zh" ? "Switch to English" : "切换到中文");
     }
-    var copyBtn = document.getElementById("copy-btn");
-    if (copyBtn) copyBtn.textContent = t("hero.copy");
     try { localStorage.setItem("hm-lang", lang); } catch (e) { /* ignore */ }
   }
 
@@ -120,47 +118,6 @@
     });
     navLinks.querySelectorAll("a").forEach(function (a) {
       a.addEventListener("click", closeMenu);
-    });
-  }
-
-  /* ---------- copy terminal command ---------- */
-
-  var copyBtn = document.getElementById("copy-btn");
-  var codeEl = document.getElementById("terminal-code");
-
-  function fallbackCopy(text) {
-    var ta = document.createElement("textarea");
-    ta.value = text;
-    ta.setAttribute("readonly", "");
-    ta.style.position = "fixed";
-    ta.style.opacity = "0";
-    document.body.appendChild(ta);
-    ta.select();
-    try { document.execCommand("copy"); } catch (e) { /* ignore */ }
-    document.body.removeChild(ta);
-  }
-
-  if (copyBtn && codeEl) {
-    copyBtn.addEventListener("click", function () {
-      var lines = codeEl.textContent.split("\n").map(function (line) {
-        return line.replace(/^\s*\$\s?/, "");
-      });
-      var text = lines.join("\n").trim();
-      var done = function () {
-        copyBtn.textContent = t("hero.copied") || "Copied";
-        window.setTimeout(function () {
-          copyBtn.textContent = t("hero.copy") || "Copy";
-        }, 1600);
-      };
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(done, function () {
-          fallbackCopy(text);
-          done();
-        });
-      } else {
-        fallbackCopy(text);
-        done();
-      }
     });
   }
 
