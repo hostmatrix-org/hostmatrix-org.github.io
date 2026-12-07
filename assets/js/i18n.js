@@ -108,8 +108,6 @@ window.HM_I18N = {
     "sc6.title": "日常巡检与扩能",
     "sc6.desc": "监控阈值告警、内网浏览器直达设备管理页、签名插件市场按需扩展能力。",
 
-    "brands.title": "正在使用 HostMatrix 的团队",
-
     "shots.title": "界面一览",
     "shots.desc": "全部截图来自真实版本，点击查看大图。",
     "shot1.t": "主机矩阵首页",
@@ -329,8 +327,6 @@ window.HM_I18N = {
     "sc5.desc": "Agent permission tiers with pre-execution approval; the task queue survives restarts; connect external agents via MCP / ACP.",
     "sc6.title": "Patrol and extend",
     "sc6.desc": "Threshold alerts, an intranet browser to device consoles, and a signed plugin marketplace to extend capabilities.",
-
-    "brands.title": "Teams already running HostMatrix",
 
     "shots.title": "Gallery",
     "shots.desc": "Every screenshot comes from a real build. Click to enlarge.",
