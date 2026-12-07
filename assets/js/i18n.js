@@ -108,6 +108,8 @@ window.HM_I18N = {
     "sc6.title": "日常巡检与扩能",
     "sc6.desc": "监控阈值告警、内网浏览器直达设备管理页、签名插件市场按需扩展能力。",
 
+    "brands.title": "正在使用 HostMatrix 的团队",
+
     "shots.title": "界面一览",
     "shots.desc": "全部截图来自真实版本，点击查看大图。",
     "shot1.t": "主机矩阵首页",
@@ -185,7 +187,10 @@ window.HM_I18N = {
     "footer.m1": "私有仓库 · UNLICENSED",
     "footer.m2": "更新走 app.asar 增量",
     "footer.m3": "第三方许可清单 ↗",
-    "footer.legal": "未授予组织外复制、修改或再分发许可"
+    "footer.legal": "未授予组织外复制、修改或再分发许可",
+
+    "cta.title": "把整片主机矩阵，装进一个窗口",
+    "cta.sub": "下载即用；日常更新走 app.asar 增量，启动即生效。"
   },
 
   en: {
@@ -296,6 +301,8 @@ window.HM_I18N = {
     "sc6.title": "Patrol and extend",
     "sc6.desc": "Threshold alerts, an intranet browser to device consoles, and a signed plugin marketplace to extend capabilities.",
 
+    "brands.title": "Teams already running HostMatrix",
+
     "shots.title": "Gallery",
     "shots.desc": "Every screenshot comes from a real build. Click to enlarge.",
     "shot1.t": "Host Matrix home",
@@ -373,7 +380,10 @@ window.HM_I18N = {
     "footer.m1": "Private repository · UNLICENSED",
     "footer.m2": "Delta updates via app.asar",
     "footer.m3": "Third-party licenses ↗",
-    "footer.legal": "No copying, modification or redistribution outside the organization"
+    "footer.legal": "No copying, modification or redistribution outside the organization",
+
+    "cta.title": "Put the whole host matrix in one window",
+    "cta.sub": "Download and run. Daily updates ship as app.asar deltas that apply on launch."
   }
 };
 

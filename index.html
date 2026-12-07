@@ -5,13 +5,31 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>HostMatrix — 从一台主机到整片主机矩阵 · 远程运维工作台</title>
   <meta name="description" content="HostMatrix 是一款 Windows 远程运维工作台：主机矩阵、SSH 终端、RDP/VNC/KVM 远程桌面、SFTP 传输、AI 工作台与插件市场，一个窗口完成全部运维工作流。" />
+  <meta name="theme-color" content="#050505" />
+  <link rel="canonical" href="https://hostmatrix-org.github.io/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="HostMatrix" />
+  <meta property="og:title" content="HostMatrix — 从一台主机到整片主机矩阵" />
+  <meta property="og:description" content="Windows 远程运维工作台：主机矩阵、SSH 终端、RDP/VNC/KVM、SFTP 传输、AI 工作台与插件市场，一个窗口完成全部运维工作流。" />
+  <meta property="og:url" content="https://hostmatrix-org.github.io/" />
+  <meta property="og:image" content="https://hostmatrix-org.github.io/assets/img/screenshot-hosts.png" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="HostMatrix — 远程运维工作台" />
+  <meta name="twitter:description" content="一个窗口完成全部运维工作流：主机矩阵、SSH、远程桌面、传输与 AI 工作台。" />
+  <meta name="twitter:image" content="https://hostmatrix-org.github.io/assets/img/screenshot-hosts.png" />
+  <link rel="apple-touch-icon" href="assets/img/icon.png" />
+  <link rel="preload" as="image" href="assets/img/screenshot-hosts.png" />
   <link rel="icon" type="image/png" href="assets/img/icon.png" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"HostMatrix","applicationCategory":"DeveloperApplication","operatingSystem":"Windows 10, Windows 11","description":"Windows remote operations workspace: host matrix, SSH terminal, RDP/VNC/KVM remote desktop, SFTP transfer, AI workbench and plugin marketplace.","url":"https://hostmatrix-org.github.io/","image":"https://hostmatrix-org.github.io/assets/img/screenshot-hosts.png","sameAs":["https://github.com/hostmatrix-org/fcs-updates"]}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/css/style.css" />
 </head>
 <body>
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
   <div class="bg-grid" aria-hidden="true"></div>
   <div class="aurora" aria-hidden="true">
     <div class="aurora-blob a"></div>
@@ -72,7 +90,7 @@
         <span class="hero-ghost" aria-hidden="true">MATRIX</span>
       </div>
       <div class="container">
-        <p class="hero-badge reveal"><span class="pulse-dot"></span>v3.7.10 · Windows 10/11 x64 · <span data-i18n="hero.badgeTail">增量更新</span></p>
+        <a class="hero-badge reveal" href="https://github.com/hostmatrix-org/fcs-updates/releases" target="_blank" rel="noreferrer"><span class="pulse-dot"></span>v3.7.10 · Windows 10/11 x64 · <span data-i18n="hero.badgeTail">增量更新</span><span class="badge-arrow">↗</span></a>
         <h1 class="hero-title reveal" data-i18n="hero.title">从一台主机<br /><span class="accent-text">到整片矩阵</span></h1>
         <p class="hero-sub reveal" data-i18n="hero.sub">HostMatrix 把主机铺成一张矩阵：分组卡片与四种视图一眼看清全部机器；SSH 终端、远程桌面、文件传输、Git、监控、KVM、内网浏览器与 AI 工作台串成一条工作流——需要你的时候，一个标签页就能到达。</p>
         <div class="hero-cta reveal">
@@ -140,6 +158,37 @@
         </div>
       </div>
     </div>
+
+    <!-- ============ BRANDS（占位品牌：上线前请替换为真实客户） ============ -->
+    <section class="brands" aria-label="Customers">
+      <div class="container">
+        <p class="brands-title reveal" data-i18n="brands.title">正在使用 HostMatrix 的团队</p>
+      </div>
+      <div class="brand-marquee reveal">
+        <div class="brand-track">
+          <div class="brand-group">
+            <span class="brand-logo"><i class="m1"></i>极光云</span>
+            <span class="brand-logo"><i class="m2"></i>蓝湾科技</span>
+            <span class="brand-logo"><i class="m3"></i>云杉数据</span>
+            <span class="brand-logo"><i class="m1"></i>北辰网络</span>
+            <span class="brand-logo"><i class="m2"></i>藤蔓软件</span>
+            <span class="brand-logo"><i class="m3"></i>量子链</span>
+            <span class="brand-logo"><i class="m1"></i>雾海实验室</span>
+            <span class="brand-logo"><i class="m2"></i>星图运维</span>
+          </div>
+          <div class="brand-group">
+            <span class="brand-logo"><i class="m1"></i>极光云</span>
+            <span class="brand-logo"><i class="m2"></i>蓝湾科技</span>
+            <span class="brand-logo"><i class="m3"></i>云杉数据</span>
+            <span class="brand-logo"><i class="m1"></i>北辰网络</span>
+            <span class="brand-logo"><i class="m2"></i>藤蔓软件</span>
+            <span class="brand-logo"><i class="m3"></i>量子链</span>
+            <span class="brand-logo"><i class="m1"></i>雾海实验室</span>
+            <span class="brand-logo"><i class="m2"></i>星图运维</span>
+          </div>
+        </div>
+      </div>
+    </section>
 
     <!-- ============ DESKTOP APP ============ -->
     <section class="app" id="download">
@@ -529,6 +578,19 @@
     </section>
   </main>
 
+  <!-- ============ FINAL CTA ============ -->
+  <section class="cta-final">
+    <div class="container cta-final-inner">
+      <p class="section-label reveal">// Get Started</p>
+      <h2 class="reveal" data-i18n="cta.title">把整片主机矩阵，装进一个窗口</h2>
+      <p class="cta-sub reveal" data-i18n="cta.sub">下载即用；日常更新走 app.asar 增量，启动即生效。</p>
+      <div class="hero-cta reveal">
+        <a class="btn btn-solid btn-lg" href="https://github.com/hostmatrix-org/fcs-updates/releases" target="_blank" rel="noreferrer" data-i18n="hero.ctaDownload">下载 Windows 版</a>
+        <a class="btn btn-outline btn-lg" href="https://github.com/hostmatrix-org/fcs-updates" target="_blank" rel="noreferrer" data-i18n="hero.ctaGithub">查看 GitHub</a>
+      </div>
+    </div>
+  </section>
+  
   <!-- ============ FOOTER ============ -->
   <footer class="footer">
     <div class="container">
@@ -566,6 +628,8 @@
   </footer>
 
   <div class="cursor-glow" id="cursor-glow" aria-hidden="true"></div>
+
+  <button class="to-top" id="to-top" type="button" aria-label="Back to top">↑</button>
 
   <div class="lightbox" id="lightbox" hidden>
     <button class="lightbox-close" id="lightbox-close" type="button" aria-label="Close">✕</button>
