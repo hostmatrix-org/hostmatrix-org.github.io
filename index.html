@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>HostMatrix — 从一台主机到整片主机矩阵 · 远程运维工作台</title>
   <meta name="description" content="HostMatrix 是一款 Windows 远程运维工作台：主机矩阵、SSH 终端、RDP/VNC/KVM 远程桌面、SFTP 传输、AI 工作台与插件市场，一个窗口完成全部运维工作流。" />
-  <meta name="theme-color" content="#050505" />
+  <meta name="theme-color" content="#090a0f" />
   <link rel="canonical" href="https://hostmatrix-org.github.io/" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="HostMatrix" />
@@ -49,13 +49,11 @@
         <span class="brand-name">HostMatrix</span>
       </a>
       <nav class="nav-links" id="nav-links" aria-label="Main navigation">
-        <a href="#features" data-i18n="nav.features">功能特性</a>
-        <a href="#workflows" data-i18n="nav.workflows">工作流</a>
+        <a href="#features" data-i18n="nav.features">核心能力</a>
         <a href="#screenshots" data-i18n="nav.screens">界面一览</a>
-        <a href="#security" data-i18n="nav.security">协议与安全</a>
+        <a href="#security" data-i18n="nav.security">安全与对比</a>
         <a href="#timeline" data-i18n="nav.timeline">研发历程</a>
         <a href="#faq" data-i18n="nav.faq">常见问题</a>
-        <a href="#download" data-i18n="nav.download">下载</a>
       </nav>
       <div class="nav-actions">
         <button class="lang-toggle" id="lang-toggle" type="button" aria-label="Switch language">EN</button>
@@ -80,23 +78,17 @@
           <circle cx="400" cy="400" r="200" stroke="rgba(62,240,140,.12)" stroke-dasharray="2 14" />
           <circle cx="400" cy="400" r="470" stroke="rgba(255,255,255,.03)" />
         </svg>
-        <span class="glyph g1">+</span>
-        <span class="glyph g2">◇</span>
-        <span class="glyph g3">⌘</span>
-        <span class="glyph g4">01</span>
-        <span class="glyph g5">+</span>
-        <span class="glyph g6">▚▚</span>
-        <span class="glyph g7">∷</span>
         <span class="hero-ghost" aria-hidden="true">MATRIX</span>
       </div>
       <div class="container">
         <a class="hero-badge reveal" href="#download"><span class="pulse-dot"></span>v3.7.10 · Windows 10/11 x64 · <span data-i18n="hero.badgeTail">增量更新</span><span class="badge-arrow">↓</span></a>
         <h1 class="hero-title reveal" data-i18n="hero.title">从一台主机<br /><span class="accent-text">到整片矩阵</span></h1>
-        <p class="hero-sub reveal" data-i18n="hero.sub">HostMatrix 把主机铺成一张矩阵：分组卡片与四种视图一眼看清全部机器；SSH 终端、远程桌面、文件传输、Git、监控、KVM、内网浏览器与 AI 工作台串成一条工作流——需要你的时候，一个标签页就能到达。</p>
+        <p class="hero-sub reveal" data-i18n="hero.sub">把 SSH 终端、RDP/VNC 桌面、SFTP 传输与 AI 运维工作台，收进同一个 Windows 窗口。</p>
         <div class="hero-cta reveal">
-          <a class="btn btn-solid btn-lg" href="https://github.com/hostmatrix-org/hostmatrix-releases/releases/latest/download/hostmatrix-win-x64.exe" data-i18n="hero.ctaDownload">下载 Windows 版</a>
-          <a class="btn btn-outline btn-lg" href="#features" data-i18n="hero.ctaSecondary">了解功能</a>
+          <a class="btn btn-solid btn-lg" href="https://github.com/hostmatrix-org/hostmatrix-releases/releases/latest/download/hostmatrix-win-x64.exe" data-i18n="hero.ctaDownload">下载 Windows 版 v3.7.10</a>
+          <a class="btn btn-outline btn-lg" href="#download" data-i18n="hero.ctaSecondary">查看发布校验与说明</a>
         </div>
+        <p class="hero-meta reveal" data-i18n="hero.meta">Windows 10/11 x64 · 免账号即装即用 · 支持 app.asar 增量更新</p>
 
         <figure class="hero-shot reveal">
           <img src="assets/img/screenshot-hosts.png" alt="HostMatrix 主机矩阵首页" loading="eager" />
@@ -110,40 +102,6 @@
         </ul>
       </div>
     </section>
-
-    <!-- ============ TICKER ============ -->
-    <div class="ticker" aria-hidden="true">
-      <div class="ticker-track">
-        <div class="ticker-group">
-          <span class="ticker-item accent">HOST MATRIX</span>
-          <span class="ticker-item">SSH</span>
-          <span class="ticker-item">RDP</span>
-          <span class="ticker-item">VNC / KVM</span>
-          <span class="ticker-item">SFTP</span>
-          <span class="ticker-item">SMB / UNC</span>
-          <span class="ticker-item">X11</span>
-          <span class="ticker-item">MCP</span>
-          <span class="ticker-item">ACP</span>
-          <span class="ticker-item accent">AI AGENT</span>
-          <span class="ticker-item">7 THEMES</span>
-          <span class="ticker-item accent">Δ UPDATES</span>
-        </div>
-        <div class="ticker-group">
-          <span class="ticker-item accent">HOST MATRIX</span>
-          <span class="ticker-item">SSH</span>
-          <span class="ticker-item">RDP</span>
-          <span class="ticker-item">VNC / KVM</span>
-          <span class="ticker-item">SFTP</span>
-          <span class="ticker-item">SMB / UNC</span>
-          <span class="ticker-item">X11</span>
-          <span class="ticker-item">MCP</span>
-          <span class="ticker-item">ACP</span>
-          <span class="ticker-item accent">AI AGENT</span>
-          <span class="ticker-item">7 THEMES</span>
-          <span class="ticker-item accent">Δ UPDATES</span>
-        </div>
-      </div>
-    </div>
 
     <!-- ============ DESKTOP APP ============ -->
     <section class="app" id="download">
@@ -167,6 +125,21 @@
           </div>
         </div>
         <p class="app-note reveal" data-i18n="app.note">安装包由公开发布通道提供，无需账号；日常更新在客户端内自动完成。</p>
+        <div class="dl-verify reveal">
+          <div class="dv-item">
+            <span class="dv-k">VERSION</span>
+            <span class="dv-v">v3.7.10</span>
+          </div>
+          <div class="dv-item">
+            <span class="dv-k">RELEASED</span>
+            <span class="dv-v">2026-12-07</span>
+          </div>
+          <div class="dv-item dv-hash-row">
+            <span class="dv-k">SHA-256</span>
+            <code class="dv-hash" id="sha256-value">16e789b793533c31c9ebe05a67ea9f5db751ab6ac66f5285b930859b1f867c59</code>
+            <button class="dv-copy" id="copy-sha" type="button" data-i18n="dl.copy">复制</button>
+          </div>
+        </div>
         <div class="spec-grid">
           <div class="spec reveal">
             <span class="spec-k">OS</span>
@@ -200,10 +173,22 @@
         <p class="section-desc reveal" data-i18n="features.desc">从发现主机到远程操作、传输与 AI 协作，每一步都收在同一个窗口里。</p>
 
         <div class="feature-grid">
-          <article class="feature-card reveal">
+          <article class="feature-card is-wide reveal">
             <div class="feature-top"><span class="feature-num">#1</span><span class="feature-tag">CONNECT</span></div>
             <h3 data-i18n="feat1.title">主机矩阵</h3>
             <p data-i18n="feat1.desc">分组卡片管理全部主机，矩阵 / 仪表 / 圆环 / 极简四种视图，搜索、在线状态一屏总览，新建连接一键可达。</p>
+            <div class="fv-demo">
+              <div class="fv-tabs" role="group" aria-label="Matrix views">
+                <button type="button" class="active" data-fv="matrix" data-i18n="feat1.tab1">矩阵</button>
+                <button type="button" data-fv="dash" data-i18n="feat1.tab2">仪表</button>
+                <button type="button" data-fv="ring" data-i18n="feat1.tab3">圆环</button>
+                <button type="button" data-fv="min" data-i18n="feat1.tab4">极简</button>
+              </div>
+              <div class="fv-pane active" data-pane="matrix"><div class="fv-matrix"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div></div>
+              <div class="fv-pane" data-pane="dash"><div class="fv-dash"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div></div>
+              <div class="fv-pane" data-pane="ring"><div class="fv-ring"><i></i></div></div>
+              <div class="fv-pane" data-pane="min"><div class="fv-min"><span></span><span></span><span></span><span></span></div></div>
+            </div>
             <ul class="feature-list">
               <li data-i18n="feat1.b1">四种视图：矩阵 / 仪表 / 圆环 / 极简</li>
               <li data-i18n="feat1.b2">分组卡片与实时在线状态</li>
@@ -244,10 +229,22 @@
             </ul>
           </article>
 
-          <article class="feature-card reveal">
+          <article class="feature-card is-wide reveal">
             <div class="feature-top"><span class="feature-num">#5</span><span class="feature-tag">DELEGATE</span></div>
             <h3 data-i18n="feat5.title">AI 工作台</h3>
             <p data-i18n="feat5.desc">HostMatrix Agent：多会话、流式输出与工具调用；只读 / 完全访问 / 全自动三档权限，执行前审批；支持 ACP / MCP 接入外部 Agent。</p>
+            <div class="perm-demo">
+              <div class="perm-pills" role="group" aria-label="Permission levels">
+                <button type="button" class="active" data-perm="read" data-i18n="feat5.p1">只读</button>
+                <button type="button" data-perm="full" data-i18n="feat5.p2">完全访问</button>
+                <button type="button" data-perm="auto" data-i18n="feat5.p3">全自动</button>
+              </div>
+              <div class="approve-card">
+                <code>rm -rf /var/log/nginx/*</code>
+                <span class="approve-warn" data-i18n="feat5.approve">高危命令 · 等待人工审批确认</span>
+                <div class="approve-actions"><span data-i18n="feat5.deny">拒绝</span><span class="take" data-i18n="feat5.allow">批准执行</span></div>
+              </div>
+            </div>
             <ul class="feature-list">
               <li data-i18n="feat5.b1">流式输出与工具调用审批</li>
               <li data-i18n="feat5.b2">三档权限：只读 / 完全 / 全自动</li>
@@ -345,74 +342,90 @@
       </div>
     </section>
 
-    <!-- ============ ABSTRACT BAND ============ -->
-    <section class="art-band" aria-hidden="true">
-      <div class="art-mesh"></div>
-      <div class="art-dots"></div>
-      <div class="art-rows">
-        <div class="art-row">
-          <div class="art-track">
-            <span class="art-text">HOST MATRIX <i>◇</i> HOST MATRIX <i>◇</i> HOST MATRIX <i>◇</i> HOST MATRIX <i>◇</i></span>
-            <span class="art-text">HOST MATRIX <i>◇</i> HOST MATRIX <i>◇</i> HOST MATRIX <i>◇</i> HOST MATRIX <i>◇</i></span>
-          </div>
-        </div>
-        <div class="art-row reverse">
-          <div class="art-track">
-            <span class="art-text alt">SSH — RDP — VNC — KVM — SFTP — SMB — X11 — MCP — ACP — </span>
-            <span class="art-text alt">SSH — RDP — VNC — KVM — SFTP — SMB — X11 — MCP — ACP — </span>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <!-- ============ SCREENSHOTS ============ -->
     <section class="shots" id="screenshots">
       <div class="container">
         <p class="section-label reveal">// Gallery</p>
         <h2 class="reveal" data-i18n="shots.title">界面一览</h2>
-        <p class="section-desc reveal" data-i18n="shots.desc">全部截图来自真实版本，点击查看大图。</p>
-        <div class="shot-grid">
-          <figure class="shot shot-wide reveal" data-full="assets/img/screenshot-hosts.png">
-            <img src="assets/img/screenshot-hosts.png" alt="主机矩阵首页" loading="lazy" />
-            <figcaption><strong data-i18n="shot1.t">主机矩阵首页</strong><span data-i18n="shot1.d">分组卡片与在线状态一屏总览</span></figcaption>
-          </figure>
-          <figure class="shot reveal" data-full="assets/img/screenshot-sidebar.png">
-            <img src="assets/img/screenshot-sidebar.png" alt="侧栏导航" loading="lazy" />
-            <figcaption><strong data-i18n="shot2.t">侧栏导航</strong><span data-i18n="shot2.d">主机、传输、AI、Git、监控、KVM 一栏直达</span></figcaption>
-          </figure>
-          <figure class="shot reveal" data-full="assets/img/screenshot-ai.png">
-            <img src="assets/img/screenshot-ai.png" alt="AI 工作台" loading="lazy" />
-            <figcaption><strong data-i18n="shot3.t">AI 工作台</strong><span data-i18n="shot3.d">Agent 会话、模型选择与快捷任务</span></figcaption>
-          </figure>
-          <figure class="shot reveal" data-full="assets/img/screenshot-plugins.png">
-            <img src="assets/img/screenshot-plugins.png" alt="插件与能力包" loading="lazy" />
-            <figcaption><strong data-i18n="shot4.t">插件与能力包</strong><span data-i18n="shot4.d">签名校验与可信发布者</span></figcaption>
-          </figure>
-          <figure class="shot reveal" data-full="assets/img/screenshot-appearance.png">
-            <img src="assets/img/screenshot-appearance.png" alt="外观与主题" loading="lazy" />
-            <figcaption><strong data-i18n="shot5.t">外观与主题</strong><span data-i18n="shot5.d">7 套主题与中英双语切换</span></figcaption>
-          </figure>
+        <p class="section-desc reveal" data-i18n="shots.desc">全部截图来自真实版本，切换场景查看细节，点击大图放大。</p>
+        <div class="show-wrap reveal">
+          <div class="show-tabs" role="tablist" aria-label="Interface showcase">
+            <button type="button" class="active" role="tab" aria-selected="true" data-show="hosts"><i>01</i><span data-i18n="shot1.t">主机矩阵首页</span></button>
+            <button type="button" role="tab" aria-selected="false" data-show="sidebar"><i>02</i><span data-i18n="shot2.t">侧栏导航</span></button>
+            <button type="button" role="tab" aria-selected="false" data-show="ai"><i>03</i><span data-i18n="shot3.t">AI 工作台</span></button>
+            <button type="button" role="tab" aria-selected="false" data-show="plugins"><i>04</i><span data-i18n="shot4.t">插件与能力包</span></button>
+            <button type="button" role="tab" aria-selected="false" data-show="appearance"><i>05</i><span data-i18n="shot5.t">外观与主题</span></button>
+          </div>
+          <div class="show-panel">
+            <div class="show-pane active" data-show-pane="hosts" role="tabpanel">
+              <figure class="show-frame" data-full="assets/img/screenshot-hosts.png">
+                <img src="assets/img/screenshot-hosts.png" alt="主机矩阵首页" loading="lazy" />
+              </figure>
+              <ul class="show-points"><li data-i18n="shot1.d">分组卡片与在线状态一屏总览</li><li data-i18n="feat1.tab1">矩阵</li><li data-i18n="feat1.tab2">仪表</li><li data-i18n="feat1.tab3">圆环</li><li data-i18n="feat1.tab4">极简</li></ul>
+            </div>
+            <div class="show-pane" data-show-pane="sidebar" role="tabpanel">
+              <figure class="show-frame" data-full="assets/img/screenshot-sidebar.png">
+                <img src="assets/img/screenshot-sidebar.png" alt="侧栏导航" loading="lazy" />
+              </figure>
+              <ul class="show-points"><li data-i18n="shot2.d">主机、传输、AI、Git、监控、KVM 一栏直达</li></ul>
+            </div>
+            <div class="show-pane" data-show-pane="ai" role="tabpanel">
+              <figure class="show-frame" data-full="assets/img/screenshot-ai.png">
+                <img src="assets/img/screenshot-ai.png" alt="AI 工作台" loading="lazy" />
+              </figure>
+              <ul class="show-points"><li data-i18n="shot3.d">Agent 会话、模型选择与快捷任务</li><li data-i18n="feat5.p1">只读</li><li data-i18n="feat5.p2">完全访问</li><li data-i18n="feat5.p3">全自动</li></ul>
+            </div>
+            <div class="show-pane" data-show-pane="plugins" role="tabpanel">
+              <figure class="show-frame" data-full="assets/img/screenshot-plugins.png">
+                <img src="assets/img/screenshot-plugins.png" alt="插件与能力包" loading="lazy" />
+              </figure>
+              <ul class="show-points"><li data-i18n="shot4.d">签名校验与可信发布者</li></ul>
+            </div>
+            <div class="show-pane" data-show-pane="appearance" role="tabpanel">
+              <figure class="show-frame" data-full="assets/img/screenshot-appearance.png">
+                <img src="assets/img/screenshot-appearance.png" alt="外观与主题" loading="lazy" />
+              </figure>
+              <ul class="show-points"><li data-i18n="shot5.d">7 套主题与中英双语切换</li></ul>
+              <div class="theme-dots" role="group" aria-label="Theme accent">
+                <span class="td-label" data-i18n="theme.label">主题色</span>
+                <button type="button" class="active" style="--dot:#3ef08c" data-accent="#3ef08c" aria-label="极光绿"></button>
+                <button type="button" style="--dot:#5cc8ff" data-accent="#5cc8ff" aria-label="冰蓝"></button>
+                <button type="button" style="--dot:#2fd6c4" data-accent="#2fd6c4" aria-label="午夜青"></button>
+                <button type="button" style="--dot:#a07cff" data-accent="#a07cff" aria-label="赛博紫"></button>
+                <button type="button" style="--dot:#ff8a4c" data-accent="#ff8a4c" aria-label="熔岩橙"></button>
+                <button type="button" style="--dot:#e9edf5" data-accent="#e9edf5" aria-label="珍珠白"></button>
+                <button type="button" style="--dot:#6f7684" data-accent="#6f7684" aria-label="纯黑"></button>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- ============ SECURITY & PROTOCOLS ============ -->
     <section class="security" id="security">
-      <div class="container security-grid">
-        <div class="security-copy">
-          <p class="section-label reveal">// Trust</p>
-          <h2 class="reveal" data-i18n="sec.title">凭据不上网，命令有边界</h2>
-          <p class="section-desc reveal" data-i18n="sec.desc">从凭据存储到更新校验，从 AI 工具执行到插件加载，每一层都有明确的约束。</p>
-          <ul class="security-list">
-            <li class="reveal"><span class="shield">◈</span><p data-i18n="sec.b1">凭据交由 Electron safeStorage、系统密钥库或环境变量管理，不落盘明文。</p></li>
-            <li class="reveal"><span class="shield">◈</span><p data-i18n="sec.b2">更新包必须通过 SHA-256 完整性校验后才会应用。</p></li>
-            <li class="reveal"><span class="shield">◈</span><p data-i18n="sec.b3">AI 工具执行受权限档位、审批流程与命令策略三重约束。</p></li>
-            <li class="reveal"><span class="shield">◈</span><p data-i18n="sec.b4">插件包必须通过签名、摘要与权限校验后方可加载。</p></li>
-            <li class="reveal"><span class="shield">◈</span><p data-i18n="sec.b5">危险命令分级拦截：灾难级直接拒绝，破坏性命令要求确认。</p></li>
-          </ul>
+      <div class="container">
+        <p class="section-label reveal">// Trust</p>
+        <h2 class="reveal" data-i18n="sec.title">凭据不上网，命令有边界</h2>
+        <p class="section-desc reveal" data-i18n="sec.desc">从凭据存储到更新校验，从 AI 工具执行到插件加载，每一层都有明确的约束。</p>
+        <div class="trust-grid">
+          <article class="trust-card reveal">
+            <span class="trust-k">01 · CREDENTIALS</span>
+            <h3 data-i18n="trust1.t">本地凭证隔离</h3>
+            <p data-i18n="trust1.d">凭据交由 Electron safeStorage、系统密钥库或环境变量管理，不落盘明文，密码与密钥不写入日志。</p>
+          </article>
+          <article class="trust-card reveal">
+            <span class="trust-k">02 · GUARDRAILS</span>
+            <h3 data-i18n="trust2.t">AI 权限护栏</h3>
+            <p data-i18n="trust2.d">命令分级白名单：灾难级命令直接拒绝，破坏性操作要求确认，AI 工具调用受权限档位与审批流程双重拦截。</p>
+          </article>
+          <article class="trust-card reveal">
+            <span class="trust-k">03 · SUPPLY CHAIN</span>
+            <h3 data-i18n="trust3.t">供应链与更新校验</h3>
+            <p data-i18n="trust3.d">插件包须通过签名、摘要与权限校验后加载；主程序与 app.asar 增量包均经过 SHA-256 完整性校验后才会应用。</p>
+          </article>
         </div>
-        <div class="protocol-card reveal">
-          <h3 data-i18n="sec.protoTitle">支持的协议</h3>
+        <div class="proto-bar reveal">
           <ul class="proto-chips">
             <li>SSH</li><li>SFTP</li><li>SMB / UNC</li><li>RDP</li><li>VNC</li><li>KVM</li><li>X11</li><li>MCP</li><li>ACP</li>
           </ul>
@@ -625,6 +638,14 @@
           <div class="faq-item">
             <button class="faq-q" type="button" aria-expanded="false"><span data-i18n="faq.q6">AI Agent 如何接入？</span><i class="faq-icon" aria-hidden="true"></i></button>
             <div class="faq-a"><div class="faq-a-inner"><p data-i18n="faq.a6">HostMatrix Agent 支持模型接入、任务队列与重启恢复；通过 ACP / MCP 可接入外部 Agent。所有工具调用受权限档位与审批流程约束。</p></div></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" type="button" aria-expanded="false"><span data-i18n="faq.q7">Windows Defender 或 SmartScreen 拦截怎么办？</span><i class="faq-icon" aria-hidden="true"></i></button>
+            <div class="faq-a"><div class="faq-a-inner"><p data-i18n="faq.a7">未签名的安装包可能触发 SmartScreen 提示：点击「更多信息」→「仍要运行」即可。若杀软报毒，先核对下载区公布的 SHA-256 与文件实际哈希是否一致，确认无误后将安装包加入白名单。</p></div></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" type="button" aria-expanded="false"><span data-i18n="faq.q8">增量更新失败或连接异常如何排查？</span><i class="faq-icon" aria-hidden="true"></i></button>
+            <div class="faq-a"><div class="faq-a-inner"><p data-i18n="faq.a8">先确认网络可访问发布通道与目标主机端口。更新卡住时重启客户端会重新拉取 app.asar 增量包；若仍失败，下载完整安装包覆盖安装即可，本地连接配置与凭据不受影响。</p></div></div>
           </div>
         </div>
       </div>

@@ -92,6 +92,7 @@
 
   window.addEventListener("scroll", onScroll, { passive: true });
   window.addEventListener("resize", onScroll);
+  window.addEventListener("load", onScroll);
   onScroll();
 
   if (toTopBtn) {
@@ -152,7 +153,7 @@
     document.body.style.overflow = "";
   }
 
-  document.querySelectorAll(".shot").forEach(function (fig) {
+  document.querySelectorAll(".show-frame").forEach(function (fig) {
     fig.addEventListener("click", function () {
       openLightbox(fig.getAttribute("data-full"));
     });
@@ -168,6 +169,122 @@
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape" && lightbox && !lightbox.hidden) closeLightbox();
   });
+
+  /* ---------- feature demo: matrix view switcher ---------- */
+
+  document.querySelectorAll(".fv-demo").forEach(function (demo) {
+    var tabs = demo.querySelectorAll(".fv-tabs button");
+    var panes = demo.querySelectorAll(".fv-pane");
+    tabs.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var key = btn.getAttribute("data-fv");
+        tabs.forEach(function (b) { b.classList.toggle("active", b === btn); });
+        panes.forEach(function (p) {
+          p.classList.toggle("active", p.getAttribute("data-pane") === key);
+        });
+      });
+    });
+  });
+
+  /* ---------- feature demo: permission level pills ---------- */
+
+  document.querySelectorAll(".perm-demo").forEach(function (demo) {
+    var pills = demo.querySelectorAll(".perm-pills button");
+    var card = demo.querySelector(".approve-card");
+    pills.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        pills.forEach(function (b) { b.classList.toggle("active", b === btn); });
+        if (card) card.style.opacity = btn.getAttribute("data-perm") === "auto" ? "0.35" : "1";
+      });
+    });
+  });
+
+  /* ---------- showcase tabs ---------- */
+
+  var showTabs = Array.prototype.slice.call(document.querySelectorAll(".show-tabs button"));
+  var showPanes = Array.prototype.slice.call(document.querySelectorAll(".show-pane"));
+
+  showTabs.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var key = btn.getAttribute("data-show");
+      showTabs.forEach(function (b) {
+        var on = b === btn;
+        b.classList.toggle("active", on);
+        b.setAttribute("aria-selected", on ? "true" : "false");
+      });
+      showPanes.forEach(function (p) {
+        p.classList.toggle("active", p.getAttribute("data-show-pane") === key);
+      });
+    });
+  });
+
+  /* ---------- theme accent dots ---------- */
+
+  function hexToRgb(hex) {
+    var h = hex.replace("#", "");
+    if (h.length === 3) h = h[0] + h[0] + h[1] + h[1] + h[2] + h[2];
+    return [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16)];
+  }
+
+  var accentDots = Array.prototype.slice.call(document.querySelectorAll(".theme-dots button"));
+
+  accentDots.forEach(function (dot) {
+    dot.addEventListener("click", function () {
+      var hex = dot.getAttribute("data-accent");
+      var rgb = hexToRgb(hex).join(",");
+      var root = document.documentElement.style;
+      root.setProperty("--accent", hex);
+      root.setProperty("--accent-dim", "rgba(" + rgb + ",0.1)");
+      root.setProperty("--accent-line", "rgba(" + rgb + ",0.32)");
+      accentDots.forEach(function (d) { d.classList.toggle("active", d === dot); });
+    });
+  });
+
+  /* the accent is never persisted — the site always starts from the brand green */
+  try { localStorage.removeItem("hm-accent"); } catch (e) { /* ignore */ }
+  accentDots.forEach(function (d) {
+    d.classList.toggle("active", d.getAttribute("data-accent") === "#3ef08c");
+  });
+
+  /* ---------- sha256 copy ---------- */
+
+  var copySha = document.getElementById("copy-sha");
+  var shaEl = document.getElementById("sha256-value");
+
+  if (copySha && shaEl) {
+    var resetCopy = function () {
+      copySha.classList.remove("done");
+      copySha.textContent = t("dl.copy") || "复制";
+    };
+    var doneCopy = function () {
+      copySha.classList.add("done");
+      copySha.textContent = t("dl.copied") || "已复制";
+      setTimeout(resetCopy, 1800);
+    };
+    copySha.addEventListener("click", function () {
+      var text = shaEl.textContent.trim();
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        var settled = false;
+        var settle = function () {
+          if (settled) return;
+          settled = true;
+          doneCopy();
+        };
+        navigator.clipboard.writeText(text).then(settle, settle);
+        setTimeout(settle, 500);
+        return;
+      }
+      var area = document.createElement("textarea");
+      area.value = text;
+      area.setAttribute("readonly", "");
+      area.style.cssText = "position:fixed;top:-999px;opacity:0";
+      document.body.appendChild(area);
+      area.select();
+      try { document.execCommand("copy"); } catch (err) { /* ignore */ }
+      document.body.removeChild(area);
+      doneCopy();
+    });
+  }
 
   /* ---------- generative hero matrix canvas ---------- */
 
@@ -544,7 +661,7 @@
           io.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+    }, { threshold: 0.05, rootMargin: "0px 0px -40px 0px" });
 
     revealEls.forEach(function (el) { io.observe(el); });
   } else {
