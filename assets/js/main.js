@@ -468,6 +468,113 @@
     });
   }
 
+  /* ---------- horizontal timeline ---------- */
+
+  var tlViewport = document.getElementById("tl-viewport");
+  var tlBar = document.getElementById("tl-progress-bar");
+  var tlPrev = document.getElementById("tl-prev");
+  var tlNext = document.getElementById("tl-next");
+
+  if (tlViewport) {
+    var tlStep = function () {
+      var item = tlViewport.querySelector(".tl-item");
+      return item ? item.getBoundingClientRect().width + 28 : 320;
+    };
+
+    /* stage index — auto-generated from the DOM, stays in sync when stages are added */
+    var tlIndexEl = document.getElementById("tl-index");
+    var tlEntries = [];
+
+    if (tlIndexEl) {
+      Array.prototype.forEach.call(tlViewport.querySelectorAll(".tl-item"), function (item, i) {
+        var btn = document.createElement("button");
+        var num = String(i + 1);
+        var stage = item.querySelector(".tl-stage");
+        var ver = item.querySelector(".tl-ver");
+        btn.type = "button";
+        btn.textContent = num.length < 2 ? "0" + num : num;
+        btn.setAttribute("aria-label", (stage ? stage.textContent.trim() : "Stage " + (i + 1)) + (ver ? " " + ver.textContent.trim() : ""));
+        btn.addEventListener("click", function () {
+          tlViewport.scrollTo({ left: item.offsetLeft, behavior: still ? "auto" : "smooth" });
+        });
+        tlIndexEl.appendChild(btn);
+        tlEntries.push({ btn: btn, item: item });
+      });
+    }
+
+    var tlSyncIndex = function () {
+      if (!tlEntries.length) return;
+      var best = 0;
+      var bestDist = Infinity;
+      tlEntries.forEach(function (entry, i) {
+        var d = Math.abs(entry.item.offsetLeft - tlViewport.scrollLeft);
+        if (d < bestDist) { bestDist = d; best = i; }
+      });
+      tlEntries.forEach(function (entry, i) {
+        entry.btn.classList.toggle("active", i === best);
+        if (i === best) entry.btn.setAttribute("aria-current", "true");
+        else entry.btn.removeAttribute("aria-current");
+      });
+    };
+
+    var tlUpdate = function () {
+      var max = tlViewport.scrollWidth - tlViewport.clientWidth;
+      if (tlBar) tlBar.style.transform = "scaleX(" + (max > 0 ? Math.min(tlViewport.scrollLeft / max, 1) : 0).toFixed(4) + ")";
+      if (tlPrev) tlPrev.disabled = tlViewport.scrollLeft < 4;
+      if (tlNext) tlNext.disabled = tlViewport.scrollLeft > max - 4;
+      tlSyncIndex();
+    };
+
+    tlViewport.addEventListener("scroll", tlUpdate, { passive: true });
+    window.addEventListener("resize", tlUpdate);
+
+    if (tlPrev) {
+      tlPrev.addEventListener("click", function () {
+        tlViewport.scrollBy({ left: -tlStep(), behavior: still ? "auto" : "smooth" });
+      });
+    }
+    if (tlNext) {
+      tlNext.addEventListener("click", function () {
+        tlViewport.scrollBy({ left: tlStep(), behavior: still ? "auto" : "smooth" });
+      });
+    }
+
+    /* keyboard paging */
+    tlViewport.addEventListener("keydown", function (e) {
+      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+      e.preventDefault();
+      tlViewport.scrollBy({ left: (e.key === "ArrowRight" ? 1 : -1) * tlStep(), behavior: still ? "auto" : "smooth" });
+    });
+
+    /* drag to scroll (mouse) */
+    var tlDown = false;
+    var tlStartX = 0;
+    var tlStartLeft = 0;
+
+    tlViewport.addEventListener("pointerdown", function (e) {
+      if (e.pointerType === "mouse" && e.button !== 0) return;
+      tlDown = true;
+      tlStartX = e.clientX;
+      tlStartLeft = tlViewport.scrollLeft;
+    });
+
+    window.addEventListener("pointermove", function (e) {
+      if (!tlDown) return;
+      var dx = e.clientX - tlStartX;
+      if (Math.abs(dx) > 3) {
+        tlViewport.classList.add("dragging");
+        tlViewport.scrollLeft = tlStartLeft - dx;
+      }
+    });
+
+    window.addEventListener("pointerup", function () {
+      tlDown = false;
+      tlViewport.classList.remove("dragging");
+    });
+
+    tlUpdate();
+  }
+
   /* ---------- scroll reveal ---------- */
 
   var revealEls = document.querySelectorAll(".reveal");

@@ -53,6 +53,7 @@
         <a href="#workflows" data-i18n="nav.workflows">工作流</a>
         <a href="#screenshots" data-i18n="nav.screens">界面一览</a>
         <a href="#security" data-i18n="nav.security">协议与安全</a>
+        <a href="#timeline" data-i18n="nav.timeline">研发历程</a>
         <a href="#faq" data-i18n="nav.faq">常见问题</a>
         <a href="#download" data-i18n="nav.download">下载</a>
       </nav>
@@ -541,6 +542,105 @@
       </div>
     </section>
 
+    <!-- ============ TIMELINE ============ -->
+    <section class="timeline" id="timeline">
+      <div class="container tl-head-row">
+        <div>
+          <p class="section-label reveal">// Timeline</p>
+          <h2 class="reveal" data-i18n="tl.title">研发历程</h2>
+          <p class="section-desc reveal" data-i18n="tl.desc">从一条 SSH 会话到整片主机矩阵。按版本系列划分阶段，具体发布记录以 GitHub Releases 为准。</p>
+        </div>
+        <div class="tl-controls reveal">
+          <p class="tl-hint" data-i18n="tl.hint">拖拽浏览，或点击箭头翻页</p>
+          <div class="tl-arrows">
+            <button class="tl-arrow" id="tl-prev" type="button" aria-label="Previous">←</button>
+            <button class="tl-arrow" id="tl-next" type="button" aria-label="Next">→</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="tl-viewport" id="tl-viewport" tabindex="0" aria-label="Timeline stages">
+        <ol class="tl-track">
+          <li class="tl-item reveal">
+            <div class="tl-head"><span class="tl-stage">STAGE 01</span><span class="tl-ver">v0.2</span></div>
+            <span class="tl-dot" aria-hidden="true"></span>
+            <div class="tl-card">
+              <h3 data-i18n="tl1.title">内核起步</h3>
+              <p data-i18n="tl1.desc">连接内核与终端会话打底：主机模型、凭据存储与 SSH 认证链路成型。</p>
+              <ul class="tl-tags"><li data-i18n="tl1.t1">SSH 终端</li><li data-i18n="tl1.t2">密钥认证</li></ul>
+            </div>
+          </li>
+          <li class="tl-item reveal">
+            <div class="tl-head"><span class="tl-stage">STAGE 02</span><span class="tl-ver">v0.9</span></div>
+            <span class="tl-dot" aria-hidden="true"></span>
+            <div class="tl-card">
+              <h3 data-i18n="tl2.title">矩阵成形</h3>
+              <p data-i18n="tl2.desc">主机从列表变成矩阵：分组卡片、在线状态与多种矩阵视图，连接管理一眼可扫。</p>
+              <ul class="tl-tags"><li data-i18n="tl2.t1">矩阵视图</li><li data-i18n="tl2.t2">分组管理</li></ul>
+            </div>
+          </li>
+          <li class="tl-item reveal">
+            <div class="tl-head"><span class="tl-stage">STAGE 03</span><span class="tl-ver">v1.x</span></div>
+            <span class="tl-dot" aria-hidden="true"></span>
+            <div class="tl-card">
+              <h3 data-i18n="tl3.title">远程桌面</h3>
+              <p data-i18n="tl3.desc">内嵌 RDP 与 VNC / KVM 控制台接入：多屏、剪贴板与共享目录互通。</p>
+              <ul class="tl-tags"><li>RDP</li><li data-i18n="tl3.t2">VNC · KVM</li></ul>
+            </div>
+          </li>
+          <li class="tl-item reveal">
+            <div class="tl-head"><span class="tl-stage">STAGE 04</span><span class="tl-ver">v2.x</span></div>
+            <span class="tl-dot" aria-hidden="true"></span>
+            <div class="tl-card">
+              <h3 data-i18n="tl4.title">传输与执行</h3>
+              <p data-i18n="tl4.desc">SFTP 双栏、传输队列与断点续传；多机同屏拖拽互传，一次搬完一台机器的文件。</p>
+              <ul class="tl-tags"><li>SFTP</li><li data-i18n="tl4.t2">拖拽互传</li></ul>
+            </div>
+          </li>
+          <li class="tl-item reveal">
+            <div class="tl-head"><span class="tl-stage">STAGE 05</span><span class="tl-ver">v3.0</span></div>
+            <span class="tl-dot" aria-hidden="true"></span>
+            <div class="tl-card">
+              <h3 data-i18n="tl5.title">智能工作台</h3>
+              <p data-i18n="tl5.desc">HostMatrix Agent 接入：流式输出、工具调用审批与 ACP / MCP 扩展，运维开始可以委托。</p>
+              <ul class="tl-tags"><li>AI Agent</li><li>MCP</li></ul>
+            </div>
+          </li>
+          <li class="tl-item reveal">
+            <div class="tl-head"><span class="tl-stage">STAGE 06</span><span class="tl-ver">v3.4</span></div>
+            <span class="tl-dot" aria-hidden="true"></span>
+            <div class="tl-card">
+              <h3 data-i18n="tl6.title">平台化</h3>
+              <p data-i18n="tl6.desc">签名插件市场、7 套主题与中英双语；更新走 app.asar 增量通道，启动即生效。</p>
+              <ul class="tl-tags"><li data-i18n="tl6.t1">插件市场</li><li data-i18n="tl6.t2">增量更新</li></ul>
+            </div>
+          </li>
+          <li class="tl-item reveal">
+            <div class="tl-head"><span class="tl-stage">STAGE 07</span><span class="tl-ver">v3.7.10</span></div>
+            <span class="tl-dot" aria-hidden="true"></span>
+            <div class="tl-card">
+              <h3 data-i18n="tl7.title">当下</h3>
+              <p data-i18n="tl7.desc">监控、定时任务、隧道、内网浏览器与 AI 工作台收进同一窗口；当前稳定版本。</p>
+              <ul class="tl-tags"><li data-i18n="tl7.t1">当前版本</li><li>Windows 10 · 11</li></ul>
+            </div>
+          </li>
+        </ol>
+      </div>
+
+      <div class="container">
+        <div class="tl-foot">
+          <div class="tl-index" id="tl-index" aria-label="Stage index"></div>
+          <div class="tl-progress" aria-hidden="true"><span id="tl-progress-bar"></span></div>
+        </div>
+        <!--
+          新增阶段：复制上方任一 <li class="tl-item reveal">…</li> 整块，
+          改 STAGE 序号与版本号，替换三个 data-i18n key（tlN.title / tlN.desc / tlN.t1、t2），
+          再在 assets/js/i18n.js 的 zh / en 两个词典里补上 tlN.* 词条。
+          底部阶段索引与进度条会自动同步，无需改 JS。
+        -->
+      </div>
+    </section>
+
     <!-- ============ FAQ ============ -->
     <section class="faq" id="faq">
       <div class="container faq-container">
@@ -602,6 +702,7 @@
           <a href="#features" data-i18n="nav.features">功能特性</a>
           <a href="#workflows" data-i18n="nav.workflows">工作流</a>
           <a href="#compare" data-i18n="nav.compare">能力对比</a>
+          <a href="#timeline" data-i18n="nav.timeline">研发历程</a>
           <a href="#screenshots" data-i18n="nav.screens">界面一览</a>
           <a href="#security" data-i18n="nav.security">协议与安全</a>
           <a href="#faq" data-i18n="nav.faq">常见问题</a>

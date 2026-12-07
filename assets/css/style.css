@@ -1962,3 +1962,292 @@ button:focus-visible {
 @media (prefers-reduced-motion: reduce) {
   .hero-shot { transition: none; }
 }
+
+/* ==========================================================================
+   Timeline — horizontal roadmap
+   ========================================================================== */
+
+.timeline { border-top: 1px solid var(--line); overflow: hidden; }
+
+.tl-head-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 32px;
+  flex-wrap: wrap;
+}
+
+.tl-head-row .section-desc { max-width: 560px; }
+
+.tl-controls { display: flex; align-items: center; gap: 18px; }
+
+.tl-hint {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  color: var(--dim);
+  text-transform: uppercase;
+}
+
+.tl-arrows { display: flex; gap: 8px; }
+
+.tl-arrow {
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text);
+  font-size: 15px;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  transition: border-color 0.25s, color 0.25s, background 0.25s, opacity 0.25s;
+}
+
+.tl-arrow:hover:not(:disabled) {
+  border-color: var(--accent-line);
+  color: var(--accent);
+  background: rgba(62, 240, 140, 0.06);
+}
+
+.tl-arrow:disabled { opacity: 0.28; cursor: default; }
+
+/* horizontal viewport */
+
+.tl-viewport {
+  margin-top: 64px;
+  padding-bottom: 30px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x proximity;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  cursor: grab;
+}
+
+.tl-viewport::-webkit-scrollbar { display: none; }
+
+.tl-viewport.dragging { cursor: grabbing; scroll-snap-type: none; }
+.tl-viewport.dragging * { user-select: none; }
+
+.tl-track {
+  position: relative;
+  display: flex;
+  gap: 28px;
+  width: max-content;
+  list-style: none;
+  padding: 0 max(24px, calc((100vw - var(--container)) / 2));
+}
+
+/* rail line behind the dots */
+
+.tl-track::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 116px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--line-strong) 4%, var(--line-strong) 96%, transparent);
+}
+
+.tl-item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 306px;
+  flex: 0 0 auto;
+  scroll-snap-align: start;
+  padding-top: 2px;
+}
+
+.tl-head {
+  height: 108px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.tl-stage {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.22em;
+  color: var(--dim);
+}
+
+.tl-ver {
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 40px;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.3);
+  transition: -webkit-text-stroke-color 0.3s;
+}
+
+.tl-item:hover .tl-ver { -webkit-text-stroke-color: rgba(62, 240, 140, 0.65); }
+
+/* diamond dot on the rail */
+
+.tl-dot {
+  position: absolute;
+  top: 112px;
+  left: 2px;
+  width: 9px;
+  height: 9px;
+  border: 1px solid var(--accent-line);
+  background: var(--bg);
+  transform: rotate(45deg);
+  transition: background 0.3s, border-color 0.3s, box-shadow 0.3s;
+}
+
+.tl-item:hover .tl-dot {
+  background: var(--accent);
+  border-color: var(--accent);
+  box-shadow: 0 0 14px rgba(62, 240, 140, 0.55);
+}
+
+.tl-card {
+  position: relative;
+  flex: 1;
+  margin-top: 42px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), transparent), var(--panel);
+  padding: 24px 24px 22px;
+  transition: border-color 0.3s, transform 0.3s var(--ease), box-shadow 0.3s;
+}
+
+.tl-card:hover {
+  border-color: var(--accent-line);
+  transform: translateY(-3px);
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.4);
+}
+
+.tl-card h3 {
+  font-family: var(--display);
+  font-size: 23px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.tl-card p {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.tl-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.tl-tags li {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 3px 10px;
+}
+
+/* stage index + progress row */
+
+.tl-foot {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+}
+
+.tl-index {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tl-index button {
+  min-width: 34px;
+  height: 30px;
+  padding: 0 8px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--dim);
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  line-height: 1;
+  transition: color 0.25s, border-color 0.25s, background 0.25s;
+}
+
+.tl-index button:hover {
+  color: var(--text);
+  border-color: var(--line-strong);
+}
+
+.tl-index button.active {
+  color: #04120a;
+  border-color: var(--accent);
+  background: var(--accent);
+}
+
+.tl-viewport:focus-visible {
+  outline: 1px solid var(--accent-line);
+  outline-offset: 4px;
+}
+
+.tl-foot .tl-progress {
+  flex: 1;
+  min-width: 120px;
+  margin-top: 0;
+}
+
+@media (max-width: 640px) {
+  .tl-foot { flex-direction: column; align-items: stretch; gap: 14px; }
+}
+
+/* scroll progress */
+
+.tl-progress {
+  margin-top: 18px;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.tl-progress span {
+  display: block;
+  height: 100%;
+  width: 100%;
+  background: linear-gradient(90deg, rgba(62, 240, 140, 0.3), var(--accent));
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform 0.15s linear;
+}
+
+@media (max-width: 900px) {
+  .tl-viewport { margin-top: 44px; }
+  .tl-track { gap: 20px; }
+  .tl-item { width: 78vw; max-width: 330px; }
+}
+
+@media (max-width: 640px) {
+  .tl-head { height: 96px; }
+  .tl-track::before { top: 104px; }
+  .tl-dot { top: 100px; }
+  .tl-ver { font-size: 32px; }
+  .tl-card { padding: 20px 18px; }
+  .tl-hint { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tl-progress span { transition: none; }
+}
