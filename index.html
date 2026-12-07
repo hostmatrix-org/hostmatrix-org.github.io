@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HostMatrix — 从一台主机到整片主机矩阵 · 远程运维工作台</title>
+  <meta name="description" content="HostMatrix 是一款 Windows 远程运维工作台：主机矩阵、SSH 终端、RDP/VNC/KVM 远程桌面、SFTP 传输、AI 工作台与插件市场，一个窗口完成全部运维工作流。" />
+  <link rel="icon" type="image/png" href="assets/img/icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow" aria-hidden="true"></div>
+  <div class="noise" aria-hidden="true"></div>
+  <div class="scanlines" aria-hidden="true"></div>
+  <div class="vignette" aria-hidden="true"></div>
+
+  <header class="nav" id="navbar">
+    <div class="container nav-inner">
+      <a class="brand" href="#top" aria-label="HostMatrix">
+        <img src="assets/img/icon.png" alt="HostMatrix logo" width="30" height="30" />
+        <span class="brand-name">HostMatrix</span>
+      </a>
+      <nav class="nav-links" id="nav-links" aria-label="Main navigation">
+        <a href="#features" data-i18n="nav.features">功能特性</a>
+        <a href="#workflows" data-i18n="nav.workflows">工作流</a>
+        <a href="#screenshots" data-i18n="nav.screens">界面一览</a>
+        <a href="#security" data-i18n="nav.security">协议与安全</a>
+        <a href="#faq" data-i18n="nav.faq">常见问题</a>
+        <a href="#download" data-i18n="nav.download">下载</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="lang-toggle" id="lang-toggle" type="button" aria-label="Switch language">EN</button>
+        <a class="btn btn-ghost nav-github" href="https://github.com/hostmatrix-org/fcs-updates" target="_blank" rel="noreferrer">GitHub ↗</a>
+        <a class="btn btn-solid nav-cta" href="https://github.com/hostmatrix-org/fcs-updates/releases" target="_blank" rel="noreferrer" data-i18n="nav.cta">下载 Windows 版</a>
+        <button class="menu-btn" id="menu-btn" type="button" aria-label="Menu" aria-expanded="false">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ============ HERO ============ -->
+    <section class="hero">
+      <div class="hero-deco" aria-hidden="true">
+        <div class="orb orb-a"></div>
+        <div class="orb orb-b"></div>
+        <canvas class="hero-canvas" id="hero-canvas" aria-hidden="true"></canvas>
+        <svg class="hero-rings" viewBox="0 0 800 800" fill="none">
+          <circle cx="400" cy="400" r="380" stroke="rgba(255,255,255,.05)" />
+          <circle cx="400" cy="400" r="290" stroke="rgba(255,255,255,.06)" stroke-dasharray="4 10" />
+          <circle cx="400" cy="400" r="200" stroke="rgba(62,240,140,.12)" stroke-dasharray="2 14" />
+          <circle cx="400" cy="400" r="470" stroke="rgba(255,255,255,.03)" />
+        </svg>
+        <span class="glyph g1">+</span>
+        <span class="glyph g2">◇</span>
+        <span class="glyph g3">⌘</span>
+        <span class="glyph g4">01</span>
+        <span class="glyph g5">+</span>
+        <span class="glyph g6">▚▚</span>
+        <span class="glyph g7">∷</span>
+        <span class="hero-ghost" aria-hidden="true">MATRIX</span>
+      </div>
+      <div class="container">
+        <p class="hero-badge reveal"><span class="pulse-dot"></span>v3.7.10 · Windows 10/11 x64 · <span data-i18n="hero.badgeTail">增量更新</span></p>
+        <h1 class="hero-title reveal" data-i18n="hero.title">从一台主机<br /><span class="accent-text">到整片矩阵</span></h1>
+        <p class="hero-sub reveal" data-i18n="hero.sub">HostMatrix 把主机铺成一张矩阵：分组卡片与四种视图一眼看清全部机器；SSH 终端、远程桌面、文件传输、Git、监控、KVM、内网浏览器与 AI 工作台串成一条工作流——需要你的时候，一个标签页就能到达。</p>
+        <div class="hero-cta reveal">
+          <a class="btn btn-solid btn-lg" href="https://github.com/hostmatrix-org/fcs-updates/releases" target="_blank" rel="noreferrer" data-i18n="hero.ctaDownload">下载 Windows 版</a>
+          <a class="btn btn-outline btn-lg" href="https://github.com/hostmatrix-org/fcs-updates" target="_blank" rel="noreferrer" data-i18n="hero.ctaGithub">查看 GitHub</a>
+        </div>
+
+        <div class="terminal reveal">
+          <div class="terminal-head">
+            <span class="term-dot red"></span><span class="term-dot yellow"></span><span class="term-dot green"></span>
+            <span class="terminal-title" data-i18n="hero.terminalTitle">从源码运行</span>
+            <button class="copy-btn" id="copy-btn" type="button" data-i18n="hero.copy">复制</button>
+          </div>
+          <pre id="terminal-code"><code><span class="line"><span class="prompt">$</span> git clone https://github.com/hostmatrix-org/fcs-updates.git
+<span class="prompt">$</span> cd fcs-updates
+<span class="prompt">$</span> npm install
+<span class="prompt">$</span> npm run rdp:build
+<span class="prompt">$</span> npm run dev</code></pre>
+          <p class="terminal-note" data-i18n="hero.terminalNote">依赖：Node.js 22+ · Rust stable · PowerShell 5.1 / 7。仓库为私有只读快照，需组织成员身份。</p>
+        </div>
+
+        <figure class="hero-shot reveal">
+          <img src="assets/img/screenshot-hosts.png" alt="HostMatrix 主机矩阵首页" loading="eager" />
+        </figure>
+
+        <ul class="hero-stats reveal">
+          <li><strong>4</strong><span data-i18n="hero.stat1">种矩阵视图</span></li>
+          <li><strong>7</strong><span data-i18n="hero.stat2">套主题</span></li>
+          <li><strong>9</strong><span data-i18n="hero.stat3">类远程协议</span></li>
+          <li><strong>Δ</strong><span data-i18n="hero.stat4">增量更新</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ TICKER ============ -->
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track">
+        <div class="ticker-group">
+          <span class="ticker-item accent">HOST MATRIX</span>
+          <span class="ticker-item">SSH</span>
+          <span class="ticker-item">RDP</span>
+          <span class="ticker-item">VNC / KVM</span>
+          <span class="ticker-item">SFTP</span>
+          <span class="ticker-item">SMB / UNC</span>
+          <span class="ticker-item">X11</span>
+          <span class="ticker-item">MCP</span>
+          <span class="ticker-item">ACP</span>
+          <span class="ticker-item accent">AI AGENT</span>
+          <span class="ticker-item">7 THEMES</span>
+          <span class="ticker-item accent">Δ UPDATES</span>
+        </div>
+        <div class="ticker-group">
+          <span class="ticker-item accent">HOST MATRIX</span>
+          <span class="ticker-item">SSH</span>
+          <span class="ticker-item">RDP</span>
+          <span class="ticker-item">VNC / KVM</span>
+          <span class="ticker-item">SFTP</span>
+          <span class="ticker-item">SMB / UNC</span>
+          <span class="ticker-item">X11</span>
+          <span class="ticker-item">MCP</span>
+          <span class="ticker-item">ACP</span>
+          <span class="ticker-item accent">AI AGENT</span>
+          <span class="ticker-item">7 THEMES</span>
+          <span class="ticker-item accent">Δ UPDATES</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ DESKTOP APP ============ -->
+    <section class="app" id="download">
+      <div class="container">
+        <p class="section-label reveal">// Desktop App</p>
+        <h2 class="reveal" data-i18n="app.title">为运维而生的一个窗口</h2>
+        <p class="section-desc reveal" data-i18n="app.desc">下载 HostMatrix 桌面应用，在 Windows 10/11 上接入你的主机矩阵。日常更新以 app.asar 增量分发，下载即完成，启动即生效。</p>
+        <div class="app-card reveal">
+          <div class="app-card-main">
+            <span class="os-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="34" height="34" fill="currentColor"><path d="M3 5.5 10.2 4.4v7.1H3V5.5Zm8.4-1.3L21 2.7v8.8h-9.6V4.2ZM3 12.5h7.2v7.1L3 18.5v-6Zm8.4 0H21v8.8l-9.6-1.5v-7.3Z"/></svg>
+            </span>
+            <div class="app-card-copy">
+              <h3 data-i18n="app.winName">Windows 10/11 · x64</h3>
+              <p data-i18n="app.winReq">客户端以 app.asar 增量更新，下载即完成；完整安装版与便携版在 Releases 中按需发布。</p>
+            </div>
+          </div>
+          <div class="app-card-actions">
+            <a class="btn btn-solid" href="https://github.com/hostmatrix-org/fcs-updates/releases" target="_blank" rel="noreferrer" data-i18n="app.download">从 GitHub Releases 下载</a>
+            <a class="btn btn-outline" href="https://github.com/hostmatrix-org/fcs-updates/releases" target="_blank" rel="noreferrer" data-i18n="app.changelog">更新日志 ↗</a>
+          </div>
+        </div>
+        <p class="app-note reveal" data-i18n="app.note">仓库为私有只读快照，下载需要组织成员身份；不接收外部功能性贡献。</p>
+        <div class="spec-grid">
+          <div class="spec reveal">
+            <span class="spec-k">OS</span>
+            <h4 data-i18n="spec1.t">Windows 10/11 · x64</h4>
+            <p data-i18n="spec1.d">客户端形态；完整安装版与便携版按需发布。</p>
+          </div>
+          <div class="spec reveal">
+            <span class="spec-k">UPDATE</span>
+            <h4 data-i18n="spec2.t">app.asar 增量</h4>
+            <p data-i18n="spec2.d">日常更新下载即完成，启动即生效。</p>
+          </div>
+          <div class="spec reveal">
+            <span class="spec-k">INTEGRITY</span>
+            <h4 data-i18n="spec3.t">SHA-256 校验</h4>
+            <p data-i18n="spec3.d">更新包通过完整性校验后才会应用。</p>
+          </div>
+          <div class="spec reveal">
+            <span class="spec-k">SOURCE</span>
+            <h4 data-i18n="spec4.t">Node.js 22+ · Rust</h4>
+            <p data-i18n="spec4.d">从源码运行需 PowerShell 5.1 / 7。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FEATURES ============ -->
+    <section class="features" id="features">
+      <div class="container">
+        <p class="section-label reveal">// Features</p>
+        <h2 class="reveal" data-i18n="features.title">一条工作流，从连接到交付</h2>
+        <p class="section-desc reveal" data-i18n="features.desc">从发现主机到远程操作、传输与 AI 协作，每一步都收在同一个窗口里。</p>
+
+        <div class="feature-grid">
+          <article class="feature-card reveal">
+            <div class="feature-top"><span class="feature-num">#1</span><span class="feature-tag">CONNECT</span></div>
+            <h3 data-i18n="feat1.title">主机矩阵</h3>
+            <p data-i18n="feat1.desc">分组卡片管理全部主机，矩阵 / 仪表 / 圆环 / 极简四种视图，搜索、在线状态一屏总览，新建连接一键可达。</p>
+            <ul class="feature-list">
+              <li data-i18n="feat1.b1">四种视图：矩阵 / 仪表 / 圆环 / 极简</li>
+              <li data-i18n="feat1.b2">分组卡片与实时在线状态</li>
+              <li data-i18n="feat1.b3">搜索直达与一键新建连接</li>
+            </ul>
+          </article>
+
+          <article class="feature-card reveal">
+            <div class="feature-top"><span class="feature-num">#2</span><span class="feature-tag">TERMINAL</span></div>
+            <h3 data-i18n="feat2.title">SSH 终端</h3>
+            <p data-i18n="feat2.desc">多标签、分屏与广播输入；跳板机、HTTP/SOCKS5 代理；OpenSSH 密钥、PPK、证书、ssh-agent 与 TOTP 认证。</p>
+            <ul class="feature-list">
+              <li data-i18n="feat2.b1">多标签 / 分屏 / 广播输入</li>
+              <li data-i18n="feat2.b2">跳板机与 HTTP · SOCKS5 代理</li>
+              <li data-i18n="feat2.b3">密钥、PPK、证书、agent 与 TOTP</li>
+            </ul>
+          </article>
+
+          <article class="feature-card reveal">
+            <div class="feature-top"><span class="feature-num">#3</span><span class="feature-tag">REMOTE</span></div>
+            <h3 data-i18n="feat3.title">远程桌面</h3>
+            <p data-i18n="feat3.desc">内嵌 RDP 与 VNC / KVM 控制台；动态分辨率、多屏、剪贴板互通、共享目录；X11 图形工具会话直通 Linux 宿主机。</p>
+            <ul class="feature-list">
+              <li data-i18n="feat3.b1">RDP：多屏、剪贴板、共享目录</li>
+              <li data-i18n="feat3.b2">VNC / KVM 控制台与能力探测</li>
+              <li data-i18n="feat3.b3">X11 图形会话（virt-manager 等）</li>
+            </ul>
+          </article>
+
+          <article class="feature-card reveal">
+            <div class="feature-top"><span class="feature-num">#4</span><span class="feature-tag">TRANSFER</span></div>
+            <h3 data-i18n="feat4.title">文件传输</h3>
+            <p data-i18n="feat4.desc">SFTP 双栏与传输队列、断点续传、冲突处理；本机与多台主机同屏拖拽互传；SMB/UNC 面向未开 OpenSSH 的 Windows 服务器。</p>
+            <ul class="feature-list">
+              <li data-i18n="feat4.b1">SFTP 双栏浏览与传输队列</li>
+              <li data-i18n="feat4.b2">多机同屏拖拽互传</li>
+              <li data-i18n="feat4.b3">SMB / UNC 零服务端配置</li>
+            </ul>
+          </article>
+
+          <article class="feature-card reveal">
+            <div class="feature-top"><span class="feature-num">#5</span><span class="feature-tag">DELEGATE</span></div>
+            <h3 data-i18n="feat5.title">AI 工作台</h3>
+            <p data-i18n="feat5.desc">HostMatrix Agent：多会话、流式输出与工具调用；只读 / 完全访问 / 全自动三档权限，执行前审批；支持 ACP / MCP 接入外部 Agent。</p>
+            <ul class="feature-list">
+              <li data-i18n="feat5.b1">流式输出与工具调用审批</li>
+              <li data-i18n="feat5.b2">三档权限：只读 / 完全 / 全自动</li>
+              <li data-i18n="feat5.b3">任务队列重启可恢复</li>
+            </ul>
+          </article>
+
+          <article class="feature-card reveal">
+            <div class="feature-top"><span class="feature-num">#6</span><span class="feature-tag">EXTEND</span></div>
+            <h3 data-i18n="feat6.title">不止于终端</h3>
+            <p data-i18n="feat6.desc">内网浏览器经 SSH 隧道自动出网、远端 Git、主机监控与阈值告警、签名插件市场、命令历史与随手笔记。</p>
+            <ul class="feature-list">
+              <li data-i18n="feat6.b1">内网浏览器与下载管理</li>
+              <li data-i18n="feat6.b2">远端 Git 状态 / diff / 提交 / 推送</li>
+              <li data-i18n="feat6.b3">监控告警与签名插件市场</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="box reveal">
+          <h3 data-i18n="box.title">也在盒子里</h3>
+          <ul class="box-chips">
+            <li data-i18n="box.c1">统一工作区</li>
+            <li data-i18n="box.c2">会话录制与回放</li>
+            <li data-i18n="box.c3">端口与 X11 转发</li>
+            <li data-i18n="box.c4">跨会话剪贴板同步</li>
+            <li data-i18n="box.c5">文件监听</li>
+            <li data-i18n="box.c6">内置 LSP 编辑器</li>
+            <li data-i18n="box.c7">危险命令分级拦截</li>
+            <li data-i18n="box.c8">内存监控与一键清理</li>
+            <li data-i18n="box.c9">深链唤起与多窗口</li>
+            <li data-i18n="box.c10">AI 浏览器研究</li>
+            <li data-i18n="box.c11">app.asar 增量更新</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ WORKFLOW SCENARIOS ============ -->
+    <section class="scenarios" id="workflows">
+      <div class="container">
+        <p class="section-label reveal">// Workflows</p>
+        <h2 class="reveal" data-i18n="sc.title">真实工作流，按场景拆开</h2>
+        <p class="section-desc reveal" data-i18n="sc.desc">从接入第一台主机到日常巡检与扩能，六个典型场景覆盖运维的一天。</p>
+        <div class="scenario-grid">
+          <article class="scenario-card reveal">
+            <span class="scenario-num">01</span>
+            <div class="scenario-body">
+              <h3 data-i18n="sc1.title">接入一台新主机</h3>
+              <p data-i18n="sc1.desc">分组卡片添加主机，密钥一键复制到 authorized_keys；跳板机与 HTTP·SOCKS5 代理按需挂上。</p>
+            </div>
+            <span class="scenario-tag">CONNECT</span>
+          </article>
+          <article class="scenario-card reveal">
+            <span class="scenario-num">02</span>
+            <div class="scenario-body">
+              <h3 data-i18n="sc2.title">终端排障</h3>
+              <p data-i18n="sc2.desc">多标签与分屏对照日志与命令，一次广播把同一组命令执行到多台机器。</p>
+            </div>
+            <span class="scenario-tag">TERMINAL</span>
+          </article>
+          <article class="scenario-card reveal">
+            <span class="scenario-num">03</span>
+            <div class="scenario-body">
+              <h3 data-i18n="sc3.title">远程桌面急救</h3>
+              <p data-i18n="sc3.desc">内嵌 RDP / VNC / KVM 控制台直接上手，剪贴板互通，WebM 录制留存现场。</p>
+            </div>
+            <span class="scenario-tag">REMOTE</span>
+          </article>
+          <article class="scenario-card reveal">
+            <span class="scenario-num">04</span>
+            <div class="scenario-body">
+              <h3 data-i18n="sc4.title">大文件与批量传输</h3>
+              <p data-i18n="sc4.desc">SFTP 双栏队列断点续传；本机与多机同屏拖拽；SMB/UNC 直达未开 OpenSSH 的 Windows 服务器。</p>
+            </div>
+            <span class="scenario-tag">TRANSFER</span>
+          </article>
+          <article class="scenario-card reveal">
+            <span class="scenario-num">05</span>
+            <div class="scenario-body">
+              <h3 data-i18n="sc5.title">AI 批量运维</h3>
+              <p data-i18n="sc5.desc">Agent 三档权限、执行前审批；任务队列重启可恢复；MCP / ACP 接入外部 Agent。</p>
+            </div>
+            <span class="scenario-tag">DELEGATE</span>
+          </article>
+          <article class="scenario-card reveal">
+            <span class="scenario-num">06</span>
+            <div class="scenario-body">
+              <h3 data-i18n="sc6.title">日常巡检与扩能</h3>
+              <p data-i18n="sc6.desc">监控阈值告警、内网浏览器直达设备管理页、签名插件市场按需扩展能力。</p>
+            </div>
+            <span class="scenario-tag">EXTEND</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ABSTRACT BAND ============ -->
+    <section class="art-band" aria-hidden="true">
+      <div class="art-mesh"></div>
+      <div class="art-dots"></div>
+      <div class="art-rows">
+        <div class="art-row">
+          <div class="art-track">
+            <span class="art-text">HOST MATRIX <i>◇</i> HOST MATRIX <i>◇</i> HOST MATRIX <i>◇</i> HOST MATRIX <i>◇</i></span>
+            <span class="art-text">HOST MATRIX <i>◇</i> HOST MATRIX <i>◇</i> HOST MATRIX <i>◇</i> HOST MATRIX <i>◇</i></span>
+          </div>
+        </div>
+        <div class="art-row reverse">
+          <div class="art-track">
+            <span class="art-text alt">SSH — RDP — VNC — KVM — SFTP — SMB — X11 — MCP — ACP — </span>
+            <span class="art-text alt">SSH — RDP — VNC — KVM — SFTP — SMB — X11 — MCP — ACP — </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SCREENSHOTS ============ -->
+    <section class="shots" id="screenshots">
+      <div class="container">
+        <p class="section-label reveal">// Gallery</p>
+        <h2 class="reveal" data-i18n="shots.title">界面一览</h2>
+        <p class="section-desc reveal" data-i18n="shots.desc">全部截图来自真实版本，点击查看大图。</p>
+        <div class="shot-grid">
+          <figure class="shot shot-wide reveal" data-full="assets/img/screenshot-hosts.png">
+            <img src="assets/img/screenshot-hosts.png" alt="主机矩阵首页" loading="lazy" />
+            <figcaption><strong data-i18n="shot1.t">主机矩阵首页</strong><span data-i18n="shot1.d">分组卡片与在线状态一屏总览</span></figcaption>
+          </figure>
+          <figure class="shot reveal" data-full="assets/img/screenshot-sidebar.png">
+            <img src="assets/img/screenshot-sidebar.png" alt="侧栏导航" loading="lazy" />
+            <figcaption><strong data-i18n="shot2.t">侧栏导航</strong><span data-i18n="shot2.d">主机、传输、AI、Git、监控、KVM 一栏直达</span></figcaption>
+          </figure>
+          <figure class="shot reveal" data-full="assets/img/screenshot-ai.png">
+            <img src="assets/img/screenshot-ai.png" alt="AI 工作台" loading="lazy" />
+            <figcaption><strong data-i18n="shot3.t">AI 工作台</strong><span data-i18n="shot3.d">Agent 会话、模型选择与快捷任务</span></figcaption>
+          </figure>
+          <figure class="shot reveal" data-full="assets/img/screenshot-plugins.png">
+            <img src="assets/img/screenshot-plugins.png" alt="插件与能力包" loading="lazy" />
+            <figcaption><strong data-i18n="shot4.t">插件与能力包</strong><span data-i18n="shot4.d">签名校验与可信发布者</span></figcaption>
+          </figure>
+          <figure class="shot reveal" data-full="assets/img/screenshot-appearance.png">
+            <img src="assets/img/screenshot-appearance.png" alt="外观与主题" loading="lazy" />
+            <figcaption><strong data-i18n="shot5.t">外观与主题</strong><span data-i18n="shot5.d">7 套主题与中英双语切换</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SECURITY & PROTOCOLS ============ -->
+    <section class="security" id="security">
+      <div class="container security-grid">
+        <div class="security-copy">
+          <p class="section-label reveal">// Trust</p>
+          <h2 class="reveal" data-i18n="sec.title">凭据不上网，命令有边界</h2>
+          <p class="section-desc reveal" data-i18n="sec.desc">从凭据存储到更新校验，从 AI 工具执行到插件加载，每一层都有明确的约束。</p>
+          <ul class="security-list">
+            <li class="reveal"><span class="shield">◈</span><p data-i18n="sec.b1">凭据交由 Electron safeStorage、系统密钥库或环境变量管理，不落盘明文。</p></li>
+            <li class="reveal"><span class="shield">◈</span><p data-i18n="sec.b2">更新包必须通过 SHA-256 完整性校验后才会应用。</p></li>
+            <li class="reveal"><span class="shield">◈</span><p data-i18n="sec.b3">AI 工具执行受权限档位、审批流程与命令策略三重约束。</p></li>
+            <li class="reveal"><span class="shield">◈</span><p data-i18n="sec.b4">插件包必须通过签名、摘要与权限校验后方可加载。</p></li>
+            <li class="reveal"><span class="shield">◈</span><p data-i18n="sec.b5">危险命令分级拦截：灾难级直接拒绝，破坏性命令要求确认。</p></li>
+          </ul>
+        </div>
+        <div class="protocol-card reveal">
+          <h3 data-i18n="sec.protoTitle">支持的协议</h3>
+          <ul class="proto-chips">
+            <li>SSH</li><li>SFTP</li><li>SMB / UNC</li><li>RDP</li><li>VNC</li><li>KVM</li><li>X11</li><li>MCP</li><li>ACP</li>
+          </ul>
+          <div class="proto-note">
+            <p data-i18n="sec.protoNote">SSH 到 SMB，图形到 AI Agent 接入——同一个窗口里说同一种语言。</p>
+            <a class="link-arrow" href="https://github.com/hostmatrix-org/fcs-updates/blob/main/README.md" target="_blank" rel="noreferrer" data-i18n="sec.readme">阅读完整 README ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ COMPARE ============ -->
+    <section class="compare" id="compare">
+      <div class="container">
+        <p class="section-label reveal">// Compare</p>
+        <h2 class="reveal" data-i18n="cmp.title">单点工具做一半，HostMatrix 收全程</h2>
+        <p class="section-desc reveal" data-i18n="cmp.desc">终端、桌面、传输、AI、监控通常分散在四种工具里。HostMatrix 把它们收进同一个窗口、同一套凭据与审批。</p>
+        <div class="table-wrap reveal">
+          <table class="cmp-table">
+            <thead>
+              <tr>
+                <th data-i18n="cmp.col0">能力</th>
+                <th data-i18n="cmp.col1">单一终端工具</th>
+                <th data-i18n="cmp.col2">单一远程桌面工具</th>
+                <th class="cmp-hl" data-i18n="cmp.col3">HostMatrix</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-i18n="cmp.r1n">主机总览与分组</td>
+                <td data-i18n="cmp.r1c1">会话列表手动维护</td>
+                <td class="cmp-dash">—</td>
+                <td class="cmp-hl" data-i18n="cmp.r1c3">✓ 四视图主机矩阵</td>
+              </tr>
+              <tr>
+                <td data-i18n="cmp.r2n">SSH 终端</td>
+                <td class="cmp-yes">✓</td>
+                <td class="cmp-dash">—</td>
+                <td class="cmp-hl" data-i18n="cmp.r2c3">✓ 多标签 · 分屏 · 广播</td>
+              </tr>
+              <tr>
+                <td data-i18n="cmp.r3n">RDP · VNC · KVM</td>
+                <td class="cmp-dash">—</td>
+                <td data-i18n="cmp.r3c2">仅桌面会话</td>
+                <td class="cmp-hl" data-i18n="cmp.r3c3">✓ 内嵌一体</td>
+              </tr>
+              <tr>
+                <td data-i18n="cmp.r4n">文件传输</td>
+                <td data-i18n="cmp.r4c1">附加 SCP/SFTP</td>
+                <td data-i18n="cmp.r4c2">拖拽上传</td>
+                <td class="cmp-hl" data-i18n="cmp.r4c3">✓ SFTP · SMB · 多机互传</td>
+              </tr>
+              <tr>
+                <td data-i18n="cmp.r5n">AI Agent 协作</td>
+                <td class="cmp-dash">—</td>
+                <td class="cmp-dash">—</td>
+                <td class="cmp-hl" data-i18n="cmp.r5c3">✓ 三档权限 + 审批</td>
+              </tr>
+              <tr>
+                <td data-i18n="cmp.r6n">内网浏览器</td>
+                <td class="cmp-dash">—</td>
+                <td class="cmp-dash">—</td>
+                <td class="cmp-hl" data-i18n="cmp.r6c3">✓ SSH 隧道出网</td>
+              </tr>
+              <tr>
+                <td data-i18n="cmp.r7n">插件扩展</td>
+                <td data-i18n="cmp.r7c1">部分支持</td>
+                <td class="cmp-dash">—</td>
+                <td class="cmp-hl" data-i18n="cmp.r7c3">✓ 签名插件市场</td>
+              </tr>
+              <tr>
+                <td data-i18n="cmp.r8n">更新方式</td>
+                <td data-i18n="cmp.r8c1">手动下载</td>
+                <td data-i18n="cmp.r8c2">手动下载</td>
+                <td class="cmp-hl" data-i18n="cmp.r8c3">Δ app.asar 增量</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="cmp-note reveal" data-i18n="cmp.note">按工具类别对比，不针对具体品牌；HostMatrix 能力项均以本仓库 README 为准。</p>
+      </div>
+    </section>
+
+    <!-- ============ FAQ ============ -->
+    <section class="faq" id="faq">
+      <div class="container faq-container">
+        <p class="section-label reveal">// FAQ</p>
+        <h2 class="reveal" data-i18n="faq.title">常见问题</h2>
+        <p class="section-desc reveal" data-i18n="faq.desc">关于获取、更新与安全机制的常见疑问。</p>
+
+        <div class="faq-list reveal">
+          <div class="faq-item">
+            <button class="faq-q" type="button" aria-expanded="false"><span data-i18n="faq.q1">支持哪些系统？</span><i class="faq-icon" aria-hidden="true"></i></button>
+            <div class="faq-a"><div class="faq-a-inner"><p data-i18n="faq.a1">客户端面向 Windows 10/11 x64；从源码运行需要 Node.js 22+、Rust stable 与 PowerShell 5.1 / 7。CI 以 Node.js 22 为基线。</p></div></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" type="button" aria-expanded="false"><span data-i18n="faq.q2">如何获取与更新？</span><i class="faq-icon" aria-hidden="true"></i></button>
+            <div class="faq-a"><div class="faq-a-inner"><p data-i18n="faq.a2">通过 GitHub Releases 获取；日常更新以 app.asar 增量分发，下载即完成、启动即生效。完整安装版与便携版仅在显式发布时生成。</p></div></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" type="button" aria-expanded="false"><span data-i18n="faq.q3">仓库为什么是私有的？</span><i class="faq-icon" aria-hidden="true"></i></button>
+            <div class="faq-a"><div class="faq-a-inner"><p data-i18n="faq.a3">fcs-updates 是私有源代码的只读快照，仅对组织成员可见，不接收功能性外部贡献；package.json 标记为 UNLICENSED。</p></div></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" type="button" aria-expanded="false"><span data-i18n="faq.q4">终端会话会记录密码吗？</span><i class="faq-icon" aria-hidden="true"></i></button>
+            <div class="faq-a"><div class="faq-a-inner"><p data-i18n="faq.a4">不会。会话录制与回放只记录输出，键盘输入（密码）不写入日志；同时有危险命令分级拦截保护关键操作。</p></div></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" type="button" aria-expanded="false"><span data-i18n="faq.q5">可以自定义外观吗？</span><i class="faq-icon" aria-hidden="true"></i></button>
+            <div class="faq-a"><div class="faq-a-inner"><p data-i18n="faq.a5">可以。内置 7 套主题（冰蓝 / 午夜青 / 赛博紫 / 熔岩橙 / 极光绿 / 珍珠白 / 纯黑），支持中英双语界面，AI 可用悬浮能量球随时唤起。</p></div></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" type="button" aria-expanded="false"><span data-i18n="faq.q6">AI Agent 如何接入？</span><i class="faq-icon" aria-hidden="true"></i></button>
+            <div class="faq-a"><div class="faq-a-inner"><p data-i18n="faq.a6">HostMatrix Agent 支持模型接入、任务队列与重启恢复；通过 ACP / MCP 可接入外部 Agent。所有工具调用受权限档位与审批流程约束。</p></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="container">
+      <p class="footer-big reveal">HOSTMATRIX</p>
+      <p class="footer-tagline reveal" data-i18n="footer.tagline">主机矩阵，尽在掌握。运维工作流都在一个窗口里。</p>
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h4 data-i18n="footer.col1">产品</h4>
+          <a href="#features" data-i18n="nav.features">功能特性</a>
+          <a href="#workflows" data-i18n="nav.workflows">工作流</a>
+          <a href="#compare" data-i18n="nav.compare">能力对比</a>
+          <a href="#screenshots" data-i18n="nav.screens">界面一览</a>
+          <a href="#security" data-i18n="nav.security">协议与安全</a>
+          <a href="#faq" data-i18n="nav.faq">常见问题</a>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="footer.col2">资源</h4>
+          <a href="https://github.com/hostmatrix-org/fcs-updates" target="_blank" rel="noreferrer">GitHub ↗</a>
+          <a href="https://github.com/hostmatrix-org/fcs-updates/releases" target="_blank" rel="noreferrer">Releases ↗</a>
+          <a href="https://github.com/hostmatrix-org/fcs-updates/issues" target="_blank" rel="noreferrer">Issues ↗</a>
+          <a href="https://github.com/hostmatrix-org/fcs-updates/blob/main/README.md" target="_blank" rel="noreferrer">README ↗</a>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="footer.col3">说明</h4>
+          <span data-i18n="footer.m1">私有仓库 · UNLICENSED</span>
+          <span data-i18n="footer.m2">更新走 app.asar 增量</span>
+          <a href="https://github.com/hostmatrix-org/fcs-updates/blob/main/THIRD-PARTY-NOTICES.md" target="_blank" rel="noreferrer" data-i18n="footer.m3">第三方许可清单 ↗</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 HostMatrix</p>
+        <p data-i18n="footer.legal">未授予组织外复制、修改或再分发许可</p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="cursor-glow" id="cursor-glow" aria-hidden="true"></div>
+
+  <div class="lightbox" id="lightbox" hidden>
+    <button class="lightbox-close" id="lightbox-close" type="button" aria-label="Close">✕</button>
+    <img id="lightbox-img" src="" alt="" />
+  </div>
+
+  <noscript><style>.reveal{opacity:1 !important;transform:none !important}</style></noscript>
+  <script src="assets/js/i18n.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
